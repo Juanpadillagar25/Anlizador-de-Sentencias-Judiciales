@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asesoría Corporativa | Open Legal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/asesoria.css" />
+</head>
+<body>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <span class="logo-mark">JP</span>
+      <span class="logo-text">Open<span class="logo-accent">Legal</span></span>
+    </div>
+    <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Colapsar menú">‹</button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-group-label">Principal</div>
+    <a href="#" class="sidebar-link" data-view="dashboard">
+      <span class="lnk-icon">📊</span><span class="lnk-text">Dashboard</span>
+    </a>
+    <a href="#" class="sidebar-link active" data-view="clients">
+      <span class="lnk-icon">🏢</span><span class="lnk-text">Panel de Clientes</span>
+      <span class="sb-badge" id="sb-clients-count">4</span>
+    </a>
+
+    <div class="nav-group-label">Herramientas</div>
+    <a href="#" class="sidebar-link" data-view="ai">
+      <span class="lnk-icon">🤖</span><span class="lnk-text">Legal-AI Core</span>
+      <span class="sb-badge gold">IA</span>
+    </a>
+    <a href="#" class="sidebar-link" data-view="repository">
+      <span class="lnk-icon">📁</span><span class="lnk-text">Repositorio</span>
+    </a>
+    <a href="#" class="sidebar-link" data-view="compliance">
+      <span class="lnk-icon">📅</span><span class="lnk-text">Cumplimiento</span>
+      <span class="sb-badge red">3</span>
+    </a>
+
+    <div class="nav-group-label">Sistema</div>
+    <a href="index.html" class="sidebar-link">
+      <span class="lnk-icon">←</span><span class="lnk-text">Volver al sitio</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-pill">
+      <div class="user-av">JP</div>
+      <div class="user-meta">
+        <div class="user-name">Dr. Juan Padilla</div>
+        <div class="user-plan">Plan Profesional</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ===== APP MAIN ===== -->
+<div class="app-main" id="app-main">
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="hdr-left">
+      <div class="breadcrumb">
+        <span>Asesoría Corporativa</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-current" id="bc-current">Panel de Clientes</span>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <div class="hdr-search">
+        <span>🔍</span>
+        <input type="text" placeholder="Buscar clientes, documentos..." id="global-search" />
+      </div>
+      <button class="hdr-icon-btn" title="Notificaciones">🔔<span class="notif-dot"></span></button>
+      <button class="btn-primary-sm" id="btn-new-client">+ Nuevo Cliente</button>
+    </div>
+  </header>
+
+  <!-- ===== CONTENT VIEWS ===== -->
+  <div class="app-content">
+
+    <!-- ─── VIEW: CLIENTS PANEL ─── -->
+    <section class="view active" id="view-clients">
+      <div class="view-hdr">
+        <div>
+          <h2>Panel de Clientes</h2>
+          <p class="view-sub">Hub de gestión legal multi-cliente</p>
+        </div>
+        <div class="filter-tabs" id="client-filters">
+          <button class="ftab active" data-filter="all">Todos <em>(4)</em></button>
+          <button class="ftab" data-filter="active">Activos <em>(3)</em></button>
+          <button class="ftab" data-filter="renewal">Por renovar <em>(1)</em></button>
+        </div>
+      </div>
+      <div class="clients-grid" id="clients-grid"></div>
+    </section>
+
+    <!-- ─── VIEW: DASHBOARD ─── -->
+    <section class="view" id="view-dashboard">
+      <div class="view-hdr">
+        <div>
+          <h2>Dashboard General</h2>
+          <p class="view-sub">Vista consolidada de tu práctica corporativa</p>
+        </div>
+        <span class="date-chip" id="today-chip"></span>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card"><div class="sc-ico green">🏢</div><div><div class="sc-num">4</div><div class="sc-lbl">Clientes Activos</div></div></div>
+        <div class="stat-card"><div class="sc-ico amber">⚠️</div><div><div class="sc-num">3</div><div class="sc-lbl">Alertas de Cumplimiento</div></div></div>
+        <div class="stat-card"><div class="sc-ico blue">📋</div><div><div class="sc-num">12</div><div class="sc-lbl">Tareas Pendientes</div></div></div>
+        <div class="stat-card"><div class="sc-ico gold">🤖</div><div><div class="sc-num">7</div><div class="sc-lbl">Consultas IA este mes</div></div></div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="dash-card">
+          <div class="dash-card-hdr"><h3>Alertas de Cumplimiento</h3><span class="sb-badge red">3 urgentes</span></div>
+          <div class="compliance-list">
+            <div class="ci-item urgent"><span class="ci-dot red-dot"></span><div class="ci-body"><div class="ci-title">Renovación Matrícula Mercantil</div><div class="ci-sub">Constructora Andina S.A.S · Vence en 12 días</div></div><span class="ci-date red-txt">31 Dic</span></div>
+            <div class="ci-item"><span class="ci-dot amber-dot"></span><div class="ci-body"><div class="ci-title">Asamblea Ordinaria de Accionistas</div><div class="ci-sub">TechPyme Colombia · Vence en 28 días</div></div><span class="ci-date">31 Mar</span></div>
+            <div class="ci-item"><span class="ci-dot amber-dot"></span><div class="ci-body"><div class="ci-title">Declaración Renta Personas Jurídicas</div><div class="ci-sub">Clínica Salud Integral · Vence en 45 días</div></div><span class="ci-date">Abr 18</span></div>
+            <div class="ci-item done"><span class="ci-dot green-dot"></span><div class="ci-body"><div class="ci-title">Actualización RUT</div><div class="ci-sub">Distribuidora El Pino · Completado</div></div><span class="ci-date green-txt">✓ Listo</span></div>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-card-hdr"><h3>Actividad Reciente</h3></div>
+          <div class="activity-feed">
+            <div class="act-item"><span class="act-ico">📄</span><div><div class="act-txt"><strong>Estatutos sociales</strong> cargados para TechPyme Colombia</div><div class="act-time">Hace 2 horas</div></div></div>
+            <div class="act-item"><span class="act-ico">🤖</span><div><div class="act-txt">Consulta IA: <em>"Reforma estatutaria Ley 2452/2025"</em></div><div class="act-time">Hace 4 horas</div></div></div>
+            <div class="act-item"><span class="act-ico">✅</span><div><div class="act-txt">Tarea <strong>"Actualizar RUT"</strong> marcada como completada</div><div class="act-time">Ayer, 3:15 PM</div></div></div>
+            <div class="act-item"><span class="act-ico">🏢</span><div><div class="act-txt">Nuevo cliente <strong>Clínica Salud Integral</strong> creado</div><div class="act-time">Hace 3 días</div></div></div>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-card-hdr"><h3>Próximas Reuniones</h3><button class="link-btn">Ver calendario →</button></div>
+          <div class="meetings-list">
+            <div class="meet-item"><div class="meet-dt"><div class="mdt-day">28</div><div class="mdt-mon">May</div></div><div class="meet-body"><div class="meet-title">Revisión estatutos reforma</div><div class="meet-client">TechPyme Colombia · 10:00 AM</div></div><span class="meet-mode virtual">Virtual</span></div>
+            <div class="meet-item"><div class="meet-dt"><div class="mdt-day">30</div><div class="mdt-mon">May</div></div><div class="meet-body"><div class="meet-title">Asamblea preparatoria</div><div class="meet-client">Constructora Andina · 2:00 PM</div></div><span class="meet-mode presencial">Presencial</span></div>
+            <div class="meet-item"><div class="meet-dt"><div class="mdt-day">05</div><div class="mdt-mon">Jun</div></div><div class="meet-body"><div class="meet-title">Consultoría obligaciones DIAN</div><div class="meet-client">Distribuidora El Pino · 4:00 PM</div></div><span class="meet-mode virtual">Virtual</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── VIEW: CLIENT WORKSPACE ─── -->
+    <section class="view" id="view-workspace">
+      <div class="workspace-hdr" id="workspace-hdr"></div>
+
+      <div class="ws-tabs">
+        <button class="ws-tab active" data-tab="overview">📋 Resumen</button>
+        <button class="ws-tab" data-tab="documents">📁 Documentos</button>
+        <button class="ws-tab" data-tab="tasks">✅ Tareas</button>
+        <button class="ws-tab" data-tab="ai-client">🤖 Consulta IA</button>
+      </div>
+
+      <!-- Tab: Overview -->
+      <div class="ws-panel active" id="tab-overview">
+        <div class="ov-grid">
+          <div class="ov-card"><h4>Información del Cliente</h4><div id="ov-client-info"></div></div>
+          <div class="ov-card"><h4>Documentos Críticos</h4><div id="ov-docs"></div></div>
+          <div class="ov-card"><h4>Próximas Obligaciones</h4><div id="ov-obligations"></div></div>
+          <div class="ov-card ov-full"><h4>Consultas IA Recientes</h4><div id="ov-ai-queries"></div></div>
+        </div>
+      </div>
+
+      <!-- Tab: Documents -->
+      <div class="ws-panel" id="tab-documents">
+        <div class="docs-toolbar">
+          <div class="docs-search"><span>🔍</span><input type="text" placeholder="Buscar documentos..." id="doc-search" /></div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select class="docs-filter" id="doc-type-filter">
+              <option value="">Todos los tipos</option>
+              <option>Estatutos</option><option>Contratos</option><option>Actas</option><option>RUT</option><option>Registros</option><option>Poderes</option>
+            </select>
+            <button class="btn-primary-sm" id="btn-upload-doc">⬆ Cargar Documento</button>
+          </div>
+        </div>
+        <div class="docs-grid" id="docs-grid"></div>
+        <div class="upload-zone" id="upload-zone">
+          <div class="uz-icon">☁️</div>
+          <p>Arrastra archivos aquí o <button class="link-btn" id="trigger-file">selecciona desde tu computador</button></p>
+          <p class="uz-hint">PDF, DOCX, XLSX · Máximo 50 MB · La IA etiquetará el documento automáticamente</p>
+          <input type="file" id="file-input" accept=".pdf,.docx,.xlsx" multiple style="display:none" />
+        </div>
+      </div>
+
+      <!-- Tab: Tasks (Kanban) -->
+      <div class="ws-panel" id="tab-tasks">
+        <div class="kanban-toolbar">
+          <button class="btn-primary-sm" id="btn-new-task">+ Nueva Tarea</button>
+          <div class="kanban-filters">
+            <span style="font-size:12px;color:#888;font-weight:600;">Filtrar:</span>
+            <button class="kf-chip active" data-kfilter="all">Todas</button>
+            <button class="kf-chip" data-kfilter="urgent">Urgente</button>
+            <button class="kf-chip" data-kfilter="week">Esta semana</button>
+          </div>
+        </div>
+        <div class="kanban-board">
+          <div class="k-col" id="kcol-todo">
+            <div class="k-col-hdr"><span class="k-dot todo-dot"></span><span class="k-col-title">Por Hacer</span><span class="k-count" id="kcount-todo">0</span></div>
+            <div class="k-cards" id="kcards-todo" data-col="todo"></div>
+            <button class="k-add-btn" data-col="todo">+ Agregar tarea</button>
+          </div>
+          <div class="k-col" id="kcol-inprogress">
+            <div class="k-col-hdr"><span class="k-dot inprogress-dot"></span><span class="k-col-title">En Progreso</span><span class="k-count" id="kcount-inprogress">0</span></div>
+            <div class="k-cards" id="kcards-inprogress" data-col="inprogress"></div>
+            <button class="k-add-btn" data-col="inprogress">+ Agregar tarea</button>
+          </div>
+          <div class="k-col" id="kcol-review">
+            <div class="k-col-hdr"><span class="k-dot review-dot"></span><span class="k-col-title">En Revisión</span><span class="k-count" id="kcount-review">0</span></div>
+            <div class="k-cards" id="kcards-review" data-col="review"></div>
+            <button class="k-add-btn" data-col="review">+ Agregar tarea</button>
+          </div>
+          <div class="k-col" id="kcol-done">
+            <div class="k-col-hdr"><span class="k-dot done-dot"></span><span class="k-col-title">Completado</span><span class="k-count" id="kcount-done">0</span></div>
+            <div class="k-cards" id="kcards-done" data-col="done"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: AI Client -->
+      <div class="ws-panel" id="tab-ai-client">
+        <div class="ai-layout">
+          <div class="ai-sidebar-panel">
+            <div class="ai-ctx-hdr"><h4>Contexto Activo</h4><span class="ctx-badge">Personalizado</span></div>
+            <div class="ctx-layers">
+              <div class="ctx-layer">
+                <span class="ctx-ico">⚖️</span>
+                <div class="ctx-meta"><div class="ctx-name">Corpus Open Legal</div><div class="ctx-sub">CST · CGP · Ley 2452/2025 · Const.</div></div>
+                <span class="ctx-on">ON</span>
+              </div>
+              <div class="ctx-layer">
+                <span class="ctx-ico">🏢</span>
+                <div class="ctx-meta"><div class="ctx-name">Documentos del Cliente</div><div class="ctx-sub" id="ai-docs-count">— documentos indexados</div></div>
+                <span class="ctx-on">ON</span>
+              </div>
+            </div>
+            <div class="sq-panel">
+              <div class="sq-label">Consultas sugeridas:</div>
+              <button class="sq-btn" data-query="¿Qué obligaciones tiene esta empresa ante la Cámara de Comercio este año?">Obligaciones Cámara de Comercio</button>
+              <button class="sq-btn" data-query="¿Cuáles son los requisitos para una reforma estatutaria según la Ley 2452/2025?">Reforma estatutaria Ley 2452</button>
+              <button class="sq-btn" data-query="Genera un checklist de cumplimiento DIAN para esta empresa">Checklist DIAN</button>
+              <button class="sq-btn" data-query="¿Qué riesgos legales identificas en el objeto social de esta empresa?">Análisis de riesgos</button>
+              <button class="sq-btn" data-query="¿Cuáles son los requisitos para convocar y celebrar la asamblea ordinaria?">Asamblea ordinaria</button>
+            </div>
+          </div>
+          <div class="ai-chat-col">
+            <div class="ai-messages" id="ai-messages"></div>
+            <div class="ai-input-row">
+              <textarea id="ai-input" placeholder="Consulta legal para este cliente... (ej: ¿Qué requisitos necesito para la asamblea ordinaria?)" rows="2"></textarea>
+              <button class="btn-primary-sm ai-send" id="ai-send-btn">Consultar →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── VIEW: GLOBAL AI CORE ─── -->
+    <section class="view" id="view-ai">
+      <div class="view-hdr">
+        <div><h2>Legal-AI Client Core</h2><p class="view-sub">Asistente IA con base normativa colombiana + contexto de cliente</p></div>
+        <div class="ai-mode-btns">
+          <button class="mode-btn active" data-mode="general">Modo General</button>
+          <button class="mode-btn" data-mode="client">Modo Cliente</button>
+        </div>
+      </div>
+      <div class="gai-layout">
+        <div class="gai-left">
+          <div class="gai-panel">
+            <div class="gai-panel-title">Cliente (opcional)</div>
+            <div class="gai-client-list" id="gai-client-list"></div>
+          </div>
+          <div class="gai-panel">
+            <div class="gai-panel-title">Base normativa activa</div>
+            <div class="norm-chips">
+              <label class="norm-chip"><input type="checkbox" checked /> CST</label>
+              <label class="norm-chip"><input type="checkbox" checked /> CGP</label>
+              <label class="norm-chip"><input type="checkbox" checked /> Ley 2452/2025</label>
+              <label class="norm-chip"><input type="checkbox" checked /> Constitución</label>
+              <label class="norm-chip"><input type="checkbox" /> Código de Comercio</label>
+              <label class="norm-chip"><input type="checkbox" /> NIIF Colombia</label>
+            </div>
+          </div>
+        </div>
+        <div class="gai-chat-col">
+          <div class="ai-messages" id="gai-messages"></div>
+          <div class="ai-input-row">
+            <textarea id="gai-input" placeholder="Consulta legal general o por cliente..." rows="2"></textarea>
+            <button class="btn-primary-sm ai-send" id="gai-send-btn">Consultar →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── VIEW: REPOSITORY ─── -->
+    <section class="view" id="view-repository">
+      <div class="view-hdr">
+        <div><h2>Repositorio Inteligente</h2><p class="view-sub">Documentos de todos tus clientes con etiquetado automático IA</p></div>
+        <button class="btn-primary-sm">⬆ Cargar Documento</button>
+      </div>
+      <div class="repo-toolbar">
+        <div class="docs-search"><span>🔍</span><input type="text" placeholder="Buscar por nombre, tipo, cliente..." /></div>
+        <div style="display:flex;gap:8px;">
+          <select><option>Todos los clientes</option><option>TechPyme Colombia</option><option>Constructora Andina</option><option>Clínica Salud Integral</option><option>Distribuidora El Pino</option></select>
+          <select><option>Todos los tipos</option><option>Estatutos</option><option>Contratos</option><option>Actas</option><option>RUT</option><option>Poderes</option></select>
+          <select><option>Cualquier fecha</option><option>Este mes</option><option>Últimos 3 meses</option><option>Este año</option></select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="repo-table">
+          <thead><tr><th>Documento</th><th>Cliente</th><th>Tipo</th><th>Etiquetas IA</th><th>Fecha</th><th>Acciones</th></tr></thead>
+          <tbody id="repo-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ─── VIEW: COMPLIANCE ─── -->
+    <section class="view" id="view-compliance">
+      <div class="view-hdr">
+        <div><h2>Agenda de Cumplimiento</h2><p class="view-sub">Obligaciones administrativas de todos tus clientes</p></div>
+        <button class="btn-primary-sm">+ Nueva Obligación</button>
+      </div>
+      <div class="compliance-sections">
+        <div class="comp-section"><h3 class="cs-title red-title">🔴 Urgente — próximos 15 días</h3><div class="comp-cards" id="comp-urgent"></div></div>
+        <div class="comp-section"><h3 class="cs-title amber-title">🟡 Próximamente — 15 a 60 días</h3><div class="comp-cards" id="comp-soon"></div></div>
+        <div class="comp-section"><h3 class="cs-title green-title">🟢 Completado este mes</h3><div class="comp-cards" id="comp-done-list"></div></div>
+      </div>
+    </section>
+
+  </div><!-- /app-content -->
+</div><!-- /app-main -->
+
+<!-- ===== MODAL: NEW CLIENT ===== -->
+<div class="modal-overlay" id="modal-new-client">
+  <div class="modal">
+    <div class="modal-hdr">
+      <h3>Crear Workspace de Cliente</h3>
+      <button class="modal-close" data-modal="modal-new-client">×</button>
+    </div>
+    <div class="modal-step-bar">
+      <div class="mstep active" id="mstep-0">1. Datos básicos</div>
+      <div class="mstep" id="mstep-1">2. Carga inicial</div>
+      <div class="mstep" id="mstep-2">3. Confirmación</div>
+    </div>
+    <div class="modal-body">
+      <!-- Panel 0 -->
+      <div class="modal-panel active" id="mp-0">
+        <div class="form-group"><label>Razón Social / Nombre *</label><input type="text" id="nc-name" placeholder="Ej: TechPyme Colombia S.A.S" /></div>
+        <div class="form-row-2">
+          <div class="form-group"><label>Tipo de Sociedad</label>
+            <select id="nc-type"><option>S.A.S</option><option>S.A.</option><option>Ltda.</option><option>E.U.</option><option>Persona Natural</option><option>Entidad Sin Ánimo de Lucro</option></select>
+          </div>
+          <div class="form-group"><label>Sector</label>
+            <select id="nc-sector"><option>Tecnología</option><option>Construcción</option><option>Salud</option><option>Comercio</option><option>Manufactura</option><option>Servicios</option><option>Agroindustria</option><option>Otro</option></select>
+          </div>
+        </div>
+        <div class="form-group"><label>Objeto Social (resumido) *</label><textarea rows="3" id="nc-objeto" placeholder="Describe brevemente el objeto social. La IA usará esto como contexto principal para personalizar las respuestas..."></textarea></div>
+        <div class="form-row-2">
+          <div class="form-group"><label>NIT</label><input type="text" id="nc-nit" placeholder="900.123.456-7" /></div>
+          <div class="form-group"><label>Inicio de iguala</label><input type="date" id="nc-start" /></div>
+        </div>
+        <div class="form-group"><label>Email de contacto</label><input type="email" id="nc-email" placeholder="contacto@empresa.com" /></div>
+      </div>
+      <!-- Panel 1 -->
+      <div class="modal-panel" id="mp-1">
+        <p class="mp-desc">Carga los 5 documentos críticos del cliente. La IA los indexará automáticamente para personalizar cada consulta según el objeto social de esta empresa.</p>
+        <div class="upload-checklist">
+          <label class="ui-item"><input type="file" accept=".pdf,.docx" class="hf" /><span class="ui-ico">📄</span><div class="ui-meta"><div class="ui-name">Estatutos Sociales</div><div class="ui-hint">Documento constitutivo vigente</div></div><span class="ui-status" data-idx="0">Cargar</span></label>
+          <label class="ui-item"><input type="file" accept=".pdf,.docx" class="hf" /><span class="ui-ico">📄</span><div class="ui-meta"><div class="ui-name">RUT Empresa</div><div class="ui-hint">Registro Único Tributario</div></div><span class="ui-status" data-idx="1">Cargar</span></label>
+          <label class="ui-item"><input type="file" accept=".pdf,.docx" class="hf" /><span class="ui-ico">📄</span><div class="ui-meta"><div class="ui-name">Últimas Actas</div><div class="ui-hint">Acta de asamblea o junta más reciente</div></div><span class="ui-status" data-idx="2">Cargar</span></label>
+          <label class="ui-item"><input type="file" accept=".pdf,.docx" class="hf" /><span class="ui-ico">📄</span><div class="ui-meta"><div class="ui-name">Contrato de Iguala</div><div class="ui-hint">Contrato de prestación de servicios legales</div></div><span class="ui-status" data-idx="3">Cargar</span></label>
+          <label class="ui-item"><input type="file" accept=".pdf,.docx" class="hf" /><span class="ui-ico">📄</span><div class="ui-meta"><div class="ui-name">Poderes / Representación</div><div class="ui-hint">Poderes vigentes del representante legal</div></div><span class="ui-status" data-idx="4">Cargar</span></label>
+        </div>
+      </div>
+      <!-- Panel 2 -->
+      <div class="modal-panel" id="mp-2">
+        <div class="confirm-screen">
+          <div class="confirm-ico">🏢</div>
+          <h3 id="confirm-name">Nombre del Cliente</h3>
+          <p>Workspace creado. La IA está indexando los documentos cargados para personalizar las consultas.</p>
+          <div class="confirm-list">
+            <div class="cl-row">✅ Workspace aislado creado</div>
+            <div class="cl-row">⏳ Indexando documentos con IA RAG...</div>
+            <div class="cl-row">✅ Alertas de cumplimiento activadas</div>
+            <div class="cl-row">✅ Kanban de tareas inicializado</div>
+            <div class="cl-row">✅ Repositorio de cliente listo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-ftr">
+      <button class="btn-outline-sm" id="modal-prev-btn" style="display:none">← Anterior</button>
+      <button class="btn-primary-sm" id="modal-next-btn">Siguiente →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL: NEW TASK ===== -->
+<div class="modal-overlay" id="modal-new-task">
+  <div class="modal modal-sm">
+    <div class="modal-hdr">
+      <h3>Nueva Tarea</h3>
+      <button class="modal-close" data-modal="modal-new-task">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group"><label>Título *</label><input type="text" id="task-title" placeholder="Ej: Renovar matrícula mercantil" /></div>
+      <div class="form-row-2">
+        <div class="form-group"><label>Prioridad</label>
+          <select id="task-priority"><option value="low">Normal</option><option value="medium">Media</option><option value="high">Alta</option><option value="urgent">Urgente</option></select>
+        </div>
+        <div class="form-group"><label>Fecha de vencimiento</label><input type="date" id="task-due" /></div>
+      </div>
+      <div class="form-group"><label>Documento vinculado</label>
+        <select id="task-doc"><option value="">Sin documento</option><option>Estatutos Sociales</option><option>Contrato de Iguala</option><option>Matrícula Mercantil</option><option>Actas</option><option>RUT</option></select>
+      </div>
+      <div class="form-group"><label>Descripción</label><textarea rows="2" id="task-desc" placeholder="Detalles adicionales..."></textarea></div>
+    </div>
+    <div class="modal-ftr">
+      <button class="btn-outline-sm" id="cancel-task-btn">Cancelar</button>
+      <button class="btn-primary-sm" id="save-task-btn">Guardar Tarea</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/asesoria.js"></script>
+</body>
+</html>
